@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+/* hide default scrollbar (used by hide-scrollbar class) */
+.hide-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;     /* Firefox */
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;             /* Chrome, Safari, Opera */
+}
+
+/* stroke effect for the numbers (works with white text) */
+.stroke-text {
+    color: black;
+    -webkit-text-stroke: 5px white;
+  /* text-shadow: 0 0 10px rgba(255, 249, 249, 0.8); */
+}
+
+
+/* Arrow button styling — you can tweak sizes, radius, opacity */
+.trend-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(20,20,20,0.65);
+  border: none;
+  color: white;
+  font-size: 20px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  z-index: 40;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .18s, transform .12s;
+  backdrop-filter: blur(4px);
+}
+.trend-arrow:hover { background: rgba(20,20,20,0.85); transform: translateY(-50%) scale(1.04); }
+.trend-arrow:active { transform: translateY(-50%) scale(0.98); }
+
+/* fine-tune mobile positions */
+@media (max-width: 768px) {
+  .trend-arrow { padding: 8px 10px; font-size: 18px; }
+  .trend-arrow.left-2 { left: 6px; }
+  .trend-arrow.right-2 { right: 6px; }
+}
